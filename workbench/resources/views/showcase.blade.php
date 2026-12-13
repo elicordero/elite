@@ -1,14 +1,14 @@
 {{--
-    Workbench showcase for elicordero/laravel-ui.
+    Workbench showcase for elicordero/elite.
 
     This page renders with no build step: the workbench has no Vite/Tailwind
     pipeline, so the markup below is unstyled until a host imports the package
     stylesheet in its own Tailwind entrypoint, after `tailwindcss`:
 
         @import "tailwindcss";
-        @import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";
-        @source "../../vendor/elicordero/laravel-ui/resources/views";
-        @source "../../vendor/elicordero/laravel-ui/config/ui.php";
+        @import "../../vendor/elicordero/elite/resources/css/ui.css";
+        @source "../../vendor/elicordero/elite/resources/views";
+        @source "../../vendor/elicordero/elite/config/ui.php";
 
     Interactive components (dialog, dropdown, popover, tabs, combobox, calendar)
     need the Alpine runtime that Livewire owns; a real host loads it with the
@@ -27,7 +27,7 @@
     <header class="border-b border-ui-border bg-ui-card">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
             <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-ui-muted-foreground">elicordero/laravel-ui</p>
+                <p class="text-xs font-medium uppercase tracking-wide text-ui-muted-foreground">elicordero/elite</p>
                 <h1 class="text-xl font-semibold text-ui-card-foreground">Component showcase</h1>
             </div>
 

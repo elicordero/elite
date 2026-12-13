@@ -1,13 +1,13 @@
 ---
-name: laravel-ui
-description: Use the elicordero/laravel-ui Blade components (eli: prefix) in Laravel 12/13 apps with Livewire 4 and Tailwind CSS 4 — install steps, component props, variants, and the traps that produce broken UI.
+name: elite
+description: Use the elicordero/elite Blade components (eli: prefix) in Laravel 12/13 apps with Livewire 4 and Tailwind CSS 4 — install steps, component props, variants, and the traps that produce broken UI.
 metadata:
   license: MIT
 ---
 
-# laravel-ui
+# Elite
 
-This application has `elicordero/laravel-ui` installed: Blade components written as `<eli:button>`, with `ui` kept as an alias. Read this before writing UI markup; wrong guesses here fail silently in the browser, not in PHP.
+This application has `elicordero/elite` installed: Blade components written as `<eli:button>`, with `ui` kept as an alias. Read this before writing UI markup; wrong guesses here fail silently in the browser, not in PHP.
 
 ## Integration (only if the app has not done it yet)
 
@@ -15,9 +15,9 @@ The host imports the package stylesheet once and scans its sources:
 
 ```css
 @import "tailwindcss";
-@import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";
-@source "../../vendor/elicordero/laravel-ui/resources/views";
-@source "../../vendor/elicordero/laravel-ui/config/ui.php";
+@import "../../vendor/elicordero/elite/resources/css/ui.css";
+@source "../../vendor/elicordero/elite/resources/views";
+@source "../../vendor/elicordero/elite/config/ui.php";
 ```
 
 Load the client runtime with `@uiScripts` (or `php artisan ui:publish --tag=ui-assets` and a manual tag). The runtime needs Livewire: without it, modals and tabs do not open and menu triggers stay collapsed.

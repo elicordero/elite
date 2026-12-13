@@ -33,9 +33,9 @@ it('documents the tags the provider actually registers', function (): void {
     expect($readme)
         ->toContain('php artisan ui:install')
         ->toContain('php artisan ui:publish --tag=ui-config')
-        ->toContain('@source "../../vendor/elicordero/laravel-ui/resources/views";')
-        ->toContain('@source "../../vendor/elicordero/laravel-ui/config/ui.php";')
+        ->toContain('@source "../../vendor/elicordero/elite/resources/views";')
+        ->toContain('@source "../../vendor/elicordero/elite/config/ui.php";')
         ->toContain("__('ui::messages.close')")
-        ->not->toContain('vendor:publish --tag="laravel-ui"')
+        ->not->toContain('vendor:publish --tag="elite"')
         ->not->toContain('ui-focus-ring');
 });

@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\File;
 beforeEach(function (): void {
     File::delete(config_path('ui.php'));
     File::deleteDirectory(lang_path('vendor/ui'));
-    File::deleteDirectory(public_path('vendor/laravel-ui'));
+    File::deleteDirectory(public_path('vendor/elite'));
 });
 
 afterEach(function (): void {
     File::delete(config_path('ui.php'));
     File::deleteDirectory(lang_path('vendor/ui'));
-    File::deleteDirectory(public_path('vendor/laravel-ui'));
+    File::deleteDirectory(public_path('vendor/elite'));
 });
 
 it('publishes a single group by tag', function (): void {
@@ -24,7 +24,7 @@ it('publishes a single group by tag', function (): void {
     expect(file_exists(lang_path('vendor/ui/en/messages.php')))->toBeTrue()
         ->and(file_exists(lang_path('vendor/ui/es/messages.php')))->toBeTrue()
         ->and(file_exists(config_path('ui.php')))->toBeFalse()
-        ->and(is_dir(public_path('vendor/laravel-ui')))->toBeFalse();
+        ->and(is_dir(public_path('vendor/elite')))->toBeFalse();
 });
 
 it('publishes every group when no tag is given', function (): void {
@@ -36,7 +36,7 @@ it('publishes every group when no tag is given', function (): void {
 
     expect(file_exists(config_path('ui.php')))->toBeTrue()
         ->and(file_exists(lang_path('vendor/ui/en/messages.php')))->toBeTrue()
-        ->and(is_dir(public_path('vendor/laravel-ui')))->toBeTrue();
+        ->and(is_dir(public_path('vendor/elite')))->toBeTrue();
 });
 
 it('does not overwrite an existing published file', function (): void {

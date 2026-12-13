@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "elicordero/laravel-ui",
+    "name": "elicordero/elite",
     "description": "Composer-distributed UI components for Laravel and Livewire.",
     "keywords": [
         "laravel",
@@ -10,7 +10,7 @@
         "components",
         "tailwindcss",
         "elicordero",
-        "laravel-ui"
+        "elite"
     ],
     "homepage": "https://github.com/elicordero/elite",
     "support": {

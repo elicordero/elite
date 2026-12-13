@@ -1,7 +1,7 @@
 {
-    "name": "elicordero-laravel-ui",
+    "name": "elicordero-elite",
     "private": true,
-    "description": "Tailwind build tooling for the laravel-ui CSS smoke check.",
+    "description": "Tailwind build tooling for the elite CSS smoke check.",
     "scripts": {
         "css:check": "node tests/Fixtures/tailwind/check.mjs"
     },

@@ -46,19 +46,19 @@ it('lists the runtime first, then one file per widget', function (): void {
     $urls = $ui->scriptsUrls();
 
     expect($urls)->toHaveCount(count($scripts))
-        ->and($urls[0])->toContain('vendor/laravel-ui/ui.js');
+        ->and($urls[0])->toContain('vendor/elite/ui.js');
 });
 
 it('renders one deferred tag per shipped script', function (): void {
     $html = Blade::render('@uiScripts');
 
     expect(substr_count($html, '<script'))->toBe(count(app(Ui::class)->scripts()))
-        ->and($html)->toContain('vendor/laravel-ui/ui.js')
+        ->and($html)->toContain('vendor/elite/ui.js')
         ->and(substr_count($html, 'defer'))->toBe(count(app(Ui::class)->scripts()));
 });
 
 it('publishes the client scripts through the ui-assets tag', function (): void {
-    $target = public_path('vendor/laravel-ui/ui.js');
+    $target = public_path('vendor/elite/ui.js');
 
     if (file_exists($target)) {
         unlink($target);

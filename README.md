@@ -19,7 +19,7 @@ Task-oriented guides live in [docs/](docs/README.md): installation, theming, Liv
 
 The package ships a Laravel Boost skill so an agent working in a host application knows the vocabulary without being told:
 
-- `resources/boost/skills/laravel-ui/SKILL.md` — install steps, the rules that prevent broken output, and the traps that fail silently in the browser.
+- `resources/boost/skills/elite/SKILL.md` — install steps, the rules that prevent broken output, and the traps that fail silently in the browser.
 - `references/forms.md`, `references/layout-display-feedback.md`, `references/overlays.md`, `references/advanced.md` — every component's props, variants, sizes, slots and Livewire contract, read from the shipped views.
 
 A host picks the skill up by running `php artisan boost:install` (or `boost:update` after upgrading; Boost 2.2 or newer). A short always-on guideline is injected into the host's `AGENTS.md` from `resources/boost/guidelines/core.blade.php`.
@@ -29,7 +29,7 @@ A test keeps this honest: every registered component must have a section in the 
 ## Installation
 
 ```bash
-composer require elicordero/laravel-ui
+composer require elicordero/elite
 ```
 
 The service provider is discovered automatically. Then check the environment and see the stylesheet snippet you need:
@@ -44,9 +44,9 @@ The package ships its stylesheet inside `vendor`; it is imported, never copied. 
 
 ```css
 @import "tailwindcss";
-@import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";
-@source "../../vendor/elicordero/laravel-ui/resources/views";
-@source "../../vendor/elicordero/laravel-ui/config/ui.php";
+@import "../../vendor/elicordero/elite/resources/css/ui.css";
+@source "../../vendor/elicordero/elite/resources/views";
+@source "../../vendor/elicordero/elite/config/ui.php";
 ```
 
 - The first `@import` brings Preflight, exactly once. The package stylesheet imports no Tailwind core and no Preflight, so nothing is duplicated.
@@ -718,7 +718,7 @@ Every color is authored in OKLCH. Light values live in `:root`, dark values unde
 **Palettes.** Five themes ship as separate stylesheets: `neutral` (default, already included), `zinc`, `slate`, `stone` and `gray`. A static stylesheet cannot switch palettes at runtime, so import the one you want after the base import:
 
 ```css
-@import "../../vendor/elicordero/laravel-ui/resources/css/themes/zinc.css";
+@import "../../vendor/elicordero/elite/resources/css/themes/zinc.css";
 ```
 
 **Dark mode.** The package flips token values under `.dark` and never toggles anything itself. A class-driven host works as-is; a media-driven host redefines the same tokens inside `@media (prefers-color-scheme: dark)`.

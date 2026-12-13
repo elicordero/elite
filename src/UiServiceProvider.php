@@ -84,7 +84,7 @@ class UiServiceProvider extends ServiceProvider
         ], 'ui-lang');
 
         $this->publishes([
-            dirname(__DIR__).'/resources/js' => public_path('vendor/laravel-ui'),
+            dirname(__DIR__).'/resources/js' => public_path('vendor/elite'),
         ], 'ui-assets');
 
         $this->commands([

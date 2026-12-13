@@ -56,7 +56,7 @@ Label pull requests accurately before release; the categories in `.github/releas
 Packagist does not publish from a workflow. Connect the public repository to Packagist once:
 
 1. Submit `https://github.com/elicordero/elite` at Packagist.
-2. Packagist reads the name `elicordero/laravel-ui` from `composer.json`; that is the name consumers require. Let Packagist read the tags.
+2. Packagist reads the name `elicordero/elite` from `composer.json`; that is the name consumers require. Let Packagist read the tags.
 3. Configure the GitHub webhook Packagist offers, or trigger a manual update after the first tag.
 
 After that, each pushed `vX.Y.Z` tag appears as a new version; no asset upload or release workflow is involved. Packagist reads `composer.json` on the tagged commit, so the constraints above must pass on that commit before the tag is pushed.

@@ -20,7 +20,7 @@ class AboutCommand extends Command
         $registry = $this->laravel->make(ComponentRegistry::class);
 
         $this->components->info('Laravel UI');
-        $this->components->twoColumnDetail('Package', 'elicordero/laravel-ui');
+        $this->components->twoColumnDetail('Package', 'elicordero/elite');
         $this->components->twoColumnDetail('Version', $this->packageVersion());
         $this->components->twoColumnDetail('Prefix', $registry->prefix());
         $this->components->twoColumnDetail('Theme', $this->laravel->make(ThemeManager::class)->current());
@@ -33,8 +33,8 @@ class AboutCommand extends Command
 
     private function packageVersion(): string
     {
-        if (class_exists(InstalledVersions::class) && InstalledVersions::isInstalled('elicordero/laravel-ui')) {
-            return InstalledVersions::getPrettyVersion('elicordero/laravel-ui') ?? 'dev';
+        if (class_exists(InstalledVersions::class) && InstalledVersions::isInstalled('elicordero/elite')) {
+            return InstalledVersions::getPrettyVersion('elicordero/elite') ?? 'dev';
         }
 
         return 'dev';

@@ -9,13 +9,13 @@ use Illuminate\Support\Facades\File;
 beforeEach(function (): void {
     File::delete(config_path('ui.php'));
     File::deleteDirectory(lang_path('vendor/ui'));
-    File::deleteDirectory(public_path('vendor/laravel-ui'));
+    File::deleteDirectory(public_path('vendor/elite'));
 });
 
 afterEach(function (): void {
     File::delete(config_path('ui.php'));
     File::deleteDirectory(lang_path('vendor/ui'));
-    File::deleteDirectory(public_path('vendor/laravel-ui'));
+    File::deleteDirectory(public_path('vendor/elite'));
 });
 
 it('reports detected versions and the css snippet', function (): void {
@@ -25,9 +25,9 @@ it('reports detected versions and the css snippet', function (): void {
         ->expectsOutputToContain('Livewire')
         ->expectsOutputToContain('Tailwind')
         ->expectsOutputToContain('@import "tailwindcss";')
-        ->expectsOutputToContain('@import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";')
-        ->expectsOutputToContain('@source "../../vendor/elicordero/laravel-ui/resources/views";')
-        ->expectsOutputToContain('@source "../../vendor/elicordero/laravel-ui/config/ui.php";')
+        ->expectsOutputToContain('@import "../../vendor/elicordero/elite/resources/css/ui.css";')
+        ->expectsOutputToContain('@source "../../vendor/elicordero/elite/resources/views";')
+        ->expectsOutputToContain('@source "../../vendor/elicordero/elite/config/ui.php";')
         ->assertSuccessful();
 });
 
@@ -36,7 +36,7 @@ it('writes no application file without the publish flag', function (): void {
 
     expect(file_exists(config_path('ui.php')))->toBeFalse()
         ->and(is_dir(lang_path('vendor/ui')))->toBeFalse()
-        ->and(is_dir(public_path('vendor/laravel-ui')))->toBeFalse();
+        ->and(is_dir(public_path('vendor/elite')))->toBeFalse();
 });
 
 it('publishes the configuration only when asked', function (): void {
@@ -45,7 +45,7 @@ it('publishes the configuration only when asked', function (): void {
     expect(file_exists(config_path('ui.php')))->toBeTrue()
         ->and((string) file_get_contents(config_path('ui.php')))->toContain("'prefix' => 'eli'")
         ->and(file_exists(lang_path('vendor/ui/en/messages.php')))->toBeFalse()
-        ->and(is_dir(public_path('vendor/laravel-ui')))->toBeFalse();
+        ->and(is_dir(public_path('vendor/elite')))->toBeFalse();
 });
 
 it('says so when no components are registered', function (): void {
@@ -87,9 +87,9 @@ it('reports the package version and the effective configuration', function (): v
     $output = Artisan::output();
 
     expect($exitCode)->toBe(0)
-        ->and($output)->toContain('elicordero/laravel-ui')
+        ->and($output)->toContain('elicordero/elite')
         ->and($output)->toContain('Version')
-        ->and($output)->toContain('ui')
+        ->and($output)->toContain('eli')
         ->and($output)->toContain('neutral')
         ->and($output)->toContain('class')
         ->and($output)->toContain('concat')

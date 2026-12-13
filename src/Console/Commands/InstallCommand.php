@@ -25,9 +25,9 @@ class InstallCommand extends Command
         $this->newLine();
         $this->components->info('Add these lines to your Tailwind stylesheet:');
         $this->line('@import "tailwindcss";');
-        $this->line('@import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";');
-        $this->line('@source "../../vendor/elicordero/laravel-ui/resources/views";');
-        $this->line('@source "../../vendor/elicordero/laravel-ui/config/ui.php";');
+        $this->line('@import "../../vendor/elicordero/elite/resources/css/ui.css";');
+        $this->line('@source "../../vendor/elicordero/elite/resources/views";');
+        $this->line('@source "../../vendor/elicordero/elite/config/ui.php";');
 
         if ($this->option('publish')) {
             $this->newLine();

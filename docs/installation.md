@@ -9,7 +9,7 @@ The package needs PHP 8.3+, Laravel 12 or 13, Livewire 4, and Tailwind CSS 4. Se
 ## Install the package
 
 ```bash
-composer require elicordero/laravel-ui
+composer require elicordero/elite
 ```
 
 Laravel discovers the service provider automatically. You do not register a provider or copy component views into the application.
@@ -20,9 +20,9 @@ The package stylesheet lives in `vendor`; the host imports it, never copies it. 
 
 ```css
 @import "tailwindcss";
-@import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";
-@source "../../vendor/elicordero/laravel-ui/resources/views";
-@source "../../vendor/elicordero/laravel-ui/config/ui.php";
+@import "../../vendor/elicordero/elite/resources/css/ui.css";
+@source "../../vendor/elicordero/elite/resources/views";
+@source "../../vendor/elicordero/elite/config/ui.php";
 ```
 
 The paths assume the stylesheet is `resources/css/app.css`. Adjust the relative path if yours lives elsewhere, but keep the order: Tailwind first, then `ui.css`.
@@ -46,7 +46,7 @@ Then render the directive in your layout, for example inside `<head>`:
 </head>
 ```
 
-`@uiScripts` emits deferred script tags for `ui.js` and the widget files. The directive points at `public/vendor/laravel-ui`, so publish the assets (or otherwise serve that path) before using it; otherwise those URLs return 404. The directive works in plain Blade views too.
+`@uiScripts` emits deferred script tags for `ui.js` and the widget files. The directive points at `public/vendor/elite`, so publish the assets (or otherwise serve that path) before using it; otherwise those URLs return 404. The directive works in plain Blade views too.
 
 The runtime does not bundle or start Alpine. It registers widgets during Livewire's `livewire:init` event, so the interactive components need Livewire's Alpine on the page. Without it, the markup still renders but overlays, menus, tabs, and other widgets stay inert. See [Livewire](livewire.md).
 

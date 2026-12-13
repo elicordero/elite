@@ -21,8 +21,8 @@ When your Tailwind build processes the package stylesheet, the tokens are also e
 Five palettes ship as separate stylesheets: `neutral` (the default, already present in the base token file), `zinc`, `slate`, `stone`, and `gray`. A static stylesheet cannot switch palettes at runtime, so switch by importing the theme file after the package stylesheet:
 
 ```css
-@import "../../vendor/elicordero/laravel-ui/resources/css/ui.css";
-@import "../../vendor/elicordero/laravel-ui/resources/css/themes/slate.css";
+@import "../../vendor/elicordero/elite/resources/css/ui.css";
+@import "../../vendor/elicordero/elite/resources/css/themes/slate.css";
 ```
 
 The theme file redefines the same token names, so component markup does not change. Keep `ui.theme` in `config/ui.php` set to the palette you imported; `ui:about` reports that value, but the import is what actually changes the colors.

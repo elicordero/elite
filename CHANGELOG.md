@@ -6,6 +6,8 @@
 
 se agregan animaciones
 
+- The Composer package identifier changed to `elicordero/elite`; the asset publish path moved from `vendor/laravel-ui` to `vendor/elite`.
+
 ## [elite](https://github.com/elicordero/elite/compare/v0.1.0...elite) - 2026-12-13
 
 componentes de ui para laravel y livewire

@@ -53,7 +53,7 @@ final class Ui
      */
     public function scriptsUrls(): array
     {
-        return array_map(fn (string $name): string => asset('vendor/laravel-ui/'.$name), $this->scripts());
+        return array_map(fn (string $name): string => asset('vendor/elite/'.$name), $this->scripts());
     }
 
     public function scriptsUrl(): string
