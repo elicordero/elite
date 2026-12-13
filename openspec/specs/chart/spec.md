@@ -87,11 +87,25 @@ The rendered chart height MUST follow the height prop without changing the aspec
 - **WHEN** a chart is rendered with a height value
 - **THEN** the rendered height matches that value and the plotted area keeps its proportions
 
-### Requirement: No interactivity is implied
+### Requirement: No interaction is implied
 
-Tooltips, zoom and animation MUST NOT be part of the component, and the rendered markup MUST contain no hover handlers.
+A chart MUST NOT implement hovering, zooming, brushing or tooltips, and its markup MUST contain no event handlers for them.
 
-#### Scenario: Markup carries no hover handlers
+#### Scenario: Markup carries no interaction handlers
 
 - **WHEN** a chart is rendered
-- **THEN** its markup contains no hover-driven handlers and no tooltip, zoom or animation behaviour
+- **THEN** its markup contains no hover, click or pointer handlers and no tooltip, zoom or brush behaviour
+
+### Requirement: Chart marks may play a CSS-only entrance
+
+Chart marks MAY animate on first paint using the motion scale, with no script involved, and the animation MUST be suppressed when the user prefers reduced motion.
+
+#### Scenario: Marks draw in without script
+
+- **WHEN** a chart is rendered on a platform with motion enabled
+- **THEN** its marks animate using a shipped keyframe and no inline script
+
+#### Scenario: Reduced motion renders marks immediately
+
+- **WHEN** the user prefers reduced motion
+- **THEN** the marks appear at their final state with no animation
