@@ -1,7 +1,10 @@
 # Release Notes
 
-## [Unreleased](https://github.com/elicordero/elite/compare/v0.1.0...1.x)
+## [Unreleased](https://github.com/elicordero/elite/compare/elite...HEAD)
 
+## [elite](https://github.com/elicordero/elite/compare/v0.1.0...elite) - 2026-12-13
+
+componentes de ui para laravel y livewire
 
 ## [v0.1.0](https://github.com/elicordero/elite/compare/...v0.1.0) - 2026-12-13
 
