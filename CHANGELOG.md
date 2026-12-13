@@ -1,6 +1,10 @@
 # Release Notes
 
-## [Unreleased](https://github.com/elicordero/elite/compare/v1.1.1...HEAD)
+## [Unreleased](https://github.com/elicordero/elite/compare/v1.1.2...HEAD)
+
+## [v1.1.2](https://github.com/elicordero/elite/compare/v1.1.1...v1.1.2) - 2026-12-13
+
+viewable en password, loading con wire:model.live, hover en opciones de combobox/command y opciones de select legibles en oscuro.
 
 ## [v1.1.1](https://github.com/elicordero/elite/compare/animation...v1.1.1) - 2026-12-13
 
