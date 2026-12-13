@@ -1,6 +1,10 @@
 # Release Notes
 
-## [Unreleased](https://github.com/elicordero/elite/compare/animation...HEAD)
+## [Unreleased](https://github.com/elicordero/elite/compare/v1.1.1...HEAD)
+
+## [v1.1.1](https://github.com/elicordero/elite/compare/animation...v1.1.1) - 2026-12-13
+
+cambio de nombre del paquete
 
 ## [animation](https://github.com/elicordero/elite/compare/elite...animation) - 2026-12-13
 
