@@ -374,8 +374,8 @@ return [
 
         'switch' => [
             'base' => 'peer sr-only',
-            'track' => 'ui-transition relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-ui-muted peer-checked:bg-ui-primary peer-focus-visible:ring-2 peer-focus-visible:ring-ui-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-            'thumb' => 'ui-transition pointer-events-none block size-4 translate-x-0.5 rounded-full bg-ui-background shadow-xs peer-checked:translate-x-[1.125rem]',
+            'track' => 'ui-transition absolute inset-0 rounded-full bg-ui-muted peer-checked:bg-ui-primary peer-focus-visible:ring-2 peer-focus-visible:ring-ui-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+            'thumb' => 'ui-transition pointer-events-none absolute top-0.5 left-0.5 size-4 rounded-full bg-ui-background shadow-xs peer-checked:translate-x-4',
         ],
 
         'radio' => [

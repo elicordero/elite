@@ -72,17 +72,20 @@
 @endif
 
 <label for="{{ $id }}" class="ui-switch-label inline-flex items-center gap-3 text-sm font-medium text-ui-foreground {{ $align === 'end' ? 'flex-row-reverse' : '' }}">
-    <input
-        type="checkbox"
-        role="switch"
-        {{ $attributes }}
-        @if ($isInvalid) aria-invalid="true" @endif
-        @if ($isRequired) aria-required="true" @endif
-        @if ($describedBy !== []) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
-    >
+    <span class="relative inline-flex h-5 w-9 shrink-0 items-center">
+        <input
+            type="checkbox"
+            role="switch"
+            {{ $attributes }}
+            @if ($isInvalid) aria-invalid="true" @endif
+            @if ($isRequired) aria-required="true" @endif
+            @if ($describedBy !== []) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
+        >
 
-    <span class="{{ $track }}" aria-hidden="true">
-        <span class="{{ $thumb }}"></span>
+        {{-- Track and thumb must stay siblings of the input: `peer-checked:` only
+             matches siblings, which is what moves the thumb. --}}
+        <span class="{{ $track }}" data-ui-switch-track aria-hidden="true"></span>
+        <span class="{{ $thumb }}" data-ui-switch-thumb aria-hidden="true"></span>
     </span>
 
     @if ($label !== null)
