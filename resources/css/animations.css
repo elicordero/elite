@@ -1,7 +1,9 @@
 /*
- * Motion tokens and keyframes for overlays added in later phases. Keyframe
- * names carry the `ui-` prefix so they cannot collide with a host's own
- * keyframes. Durations are neutralized under `prefers-reduced-motion`.
+ * Motion scale. Every duration and easing is a custom property so a host can
+ * retune the whole library in one place, and `prefers-reduced-motion` collapses
+ * all of them to zero.
+ *
+ * Keyframe names carry the `ui-` prefix so they cannot collide with a host's.
  */
 
 :root {
@@ -9,8 +11,20 @@
     --ui-duration-fast: 150ms;
     --ui-duration-base: 200ms;
     --ui-duration-slow: 300ms;
+    /* Looping ambient animations (shimmer, spinner) are not transitions. */
+    --ui-duration-ambient: 1500ms;
+
     --ui-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --ui-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    /* Decelerating: surfaces settle into place. */
+    --ui-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Accelerating: surfaces leave quickly. */
+    --ui-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Lets `block-size: auto` animate where the platform supports it. */
+:root {
+    interpolate-size: allow-keywords;
 }
 
 @keyframes ui-fade-in {
@@ -20,6 +34,16 @@
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes ui-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
     }
 }
 
@@ -35,12 +59,111 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    :root {
-        --ui-duration-instant: 0ms;
-        --ui-duration-fast: 0ms;
-        --ui-duration-base: 0ms;
-        --ui-duration-slow: 0ms;
+@keyframes ui-scale-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+@keyframes ui-slide-in-top {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ui-slide-in-bottom {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ui-slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ui-slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ui-slide-out-top {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+}
+
+@keyframes ui-slide-out-bottom {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+}
+
+@keyframes ui-slide-out-left {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-0.5rem);
+    }
+}
+
+@keyframes ui-slide-out-right {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(0.5rem);
     }
 }
 
@@ -53,6 +176,7 @@
         background-position: -200% 0;
     }
 }
+
 @keyframes ui-overlay-in {
     from {
         opacity: 0;
@@ -72,5 +196,47 @@
 
     to {
         opacity: 0;
+    }
+}
+
+@keyframes ui-backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ui-chart-draw {
+    from {
+        stroke-dashoffset: var(--ui-chart-length, 1000);
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes ui-chart-bar-in {
+    from {
+        opacity: 0;
+        transform: scaleY(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --ui-duration-instant: 0ms;
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+        --ui-duration-ambient: 0ms;
     }
 }

@@ -143,7 +143,7 @@ return [
             'panel' => 'flex flex-col',
             'input' => 'flex h-11 w-full items-center gap-2 border-b border-ui-border bg-transparent px-3 text-sm outline-none placeholder:text-ui-muted-foreground',
             'list' => 'max-h-80 overflow-auto p-1',
-            'item' => 'flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-2 text-sm',
+            'item' => 'ui-transition flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-2 text-sm',
             'item-active' => 'bg-ui-accent text-ui-accent-foreground',
             'empty' => 'px-2 py-6 text-center text-sm text-ui-muted-foreground',
         ],
@@ -178,18 +178,18 @@ return [
             'head' => 'border-b border-ui-border bg-ui-muted/50',
             'header' => 'px-3 py-2 text-left text-xs font-medium text-ui-muted-foreground',
             'sort' => 'inline-flex items-center gap-1 hover:text-ui-foreground focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:outline-none',
-            'row' => 'border-b border-ui-border last:border-0',
+            'row' => 'ui-transition border-b border-ui-border last:border-0',
             'cell' => 'px-3 py-2 align-middle',
             'sticky' => 'sticky left-0 bg-ui-card',
             'empty' => 'px-3 py-8 text-center text-sm text-ui-muted-foreground',
         ],
 
         'sidebar' => [
-            'base' => 'flex w-64 shrink-0 flex-col gap-4 border-r border-ui-border bg-ui-card p-3 transition-[width]',
+            'base' => 'flex w-64 shrink-0 flex-col gap-4 border-r border-ui-border ui-transition bg-ui-card p-3',
             'collapsed' => 'w-14',
             'header' => 'flex items-center justify-between gap-2',
             'nav' => 'flex flex-col gap-1',
-            'item' => 'flex items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-sm text-ui-muted-foreground hover:bg-ui-accent hover:text-ui-accent-foreground',
+            'item' => 'ui-transition flex items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-sm text-ui-muted-foreground hover:bg-ui-accent hover:text-ui-accent-foreground',
             'item-active' => 'bg-ui-accent text-ui-accent-foreground font-medium',
             'group' => 'mt-2 flex flex-col gap-1',
             'group-label' => 'px-2 text-xs font-medium uppercase tracking-wide text-ui-muted-foreground',
@@ -197,7 +197,7 @@ return [
 
         'context-menu' => [
             'panel' => 'ui-surface fixed z-50 min-w-48 p-1',
-            'item' => 'flex w-full items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-left text-sm hover:bg-ui-accent focus:bg-ui-accent focus:outline-none disabled:pointer-events-none disabled:opacity-50',
+            'item' => 'ui-transition flex w-full items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-left text-sm hover:bg-ui-accent focus:bg-ui-accent focus:outline-none disabled:pointer-events-none disabled:opacity-50',
             'separator' => 'my-1 h-px bg-ui-border',
         ],
 
@@ -213,7 +213,7 @@ return [
         ],
 
         'dialog' => [
-            'base' => 'ui-surface ui-overlay-enter m-auto w-full p-0 text-left',
+            'base' => 'ui-surface m-auto w-full p-0 text-left',
             'defaults' => ['size' => 'default'],
             'sizes' => [
                 'sm' => 'max-w-sm',
@@ -228,7 +228,7 @@ return [
         ],
 
         'sheet' => [
-            'base' => 'ui-surface ui-overlay-enter m-0 h-full p-0',
+            'base' => 'ui-surface m-0 h-full p-0',
             'defaults' => ['size' => 'default'],
             'sizes' => [
                 'sm' => 'max-w-sm',
@@ -245,7 +245,7 @@ return [
         ],
 
         'drawer' => [
-            'base' => 'ui-surface ui-overlay-enter mx-auto mt-auto w-full max-w-none rounded-b-none p-0',
+            'base' => 'ui-surface mx-auto mt-auto w-full max-w-none rounded-b-none p-0',
             'defaults' => ['size' => 'default'],
             'sizes' => [
                 'sm' => 'max-h-[40vh]',
@@ -269,7 +269,7 @@ return [
                 'center' => 'left-1/2 -translate-x-1/2',
                 'end' => 'right-0',
             ],
-            'item' => 'flex w-full items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-left text-sm hover:bg-ui-accent focus:bg-ui-accent focus:outline-none disabled:pointer-events-none disabled:opacity-50',
+            'item' => 'ui-transition flex w-full items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-left text-sm hover:bg-ui-accent focus:bg-ui-accent focus:outline-none disabled:pointer-events-none disabled:opacity-50',
             'separator' => 'my-1 h-px bg-ui-border',
         ],
 
@@ -306,7 +306,7 @@ return [
         'tabs' => [
             'list' => 'flex items-center gap-1 border-b border-ui-border',
             'list-vertical' => 'flex flex-col items-stretch gap-1 border-r border-ui-border',
-            'tab' => 'inline-flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm text-ui-muted-foreground hover:text-ui-foreground focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:outline-none',
+            'tab' => 'ui-transition inline-flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm text-ui-muted-foreground hover:text-ui-foreground focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:outline-none',
             'tab-active' => 'border-ui-primary text-ui-foreground',
             'panel' => 'pt-4 focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:outline-none',
         ],
@@ -318,7 +318,7 @@ return [
         ],
 
         'button' => [
-            'base' => 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ui-radius-md)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ui-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+            'base' => 'ui-transition inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ui-radius-md)] text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ui-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
             'defaults' => ['variant' => 'outline', 'size' => 'base'],
             'variants' => [
                 'primary' => 'bg-ui-primary text-ui-primary-foreground hover:bg-ui-primary/90',
@@ -341,7 +341,7 @@ return [
         ],
 
         'input' => [
-            'base' => 'flex w-full rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background px-3 text-sm text-ui-foreground shadow-xs transition-colors placeholder:text-ui-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-ui-muted aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
+            'base' => 'ui-transition flex w-full rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background px-3 text-sm text-ui-foreground shadow-xs transition-colors placeholder:text-ui-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-ui-muted aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
             'defaults' => ['size' => 'base'],
             'sizes' => [
                 'xs' => 'h-7 text-xs',
@@ -351,11 +351,11 @@ return [
         ],
 
         'textarea' => [
-            'base' => 'flex min-h-16 w-full rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background px-3 py-2 text-sm text-ui-foreground shadow-xs transition-colors placeholder:text-ui-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-ui-muted aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
+            'base' => 'ui-transition flex min-h-16 w-full rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background px-3 py-2 text-sm text-ui-foreground shadow-xs transition-colors placeholder:text-ui-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-ui-muted aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
         ],
 
         'select' => [
-            'base' => 'flex w-full appearance-none rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background pr-8 pl-3 text-sm text-ui-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
+            'base' => 'ui-transition flex w-full appearance-none rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background pr-8 pl-3 text-sm text-ui-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
             'defaults' => ['size' => 'base'],
             'sizes' => [
                 'xs' => 'h-7 text-xs',
@@ -369,22 +369,22 @@ return [
         ],
 
         'checkbox' => [
-            'base' => 'size-4 shrink-0 rounded-[var(--ui-radius-sm)] border border-ui-input accent-ui-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-destructive',
+            'base' => 'ui-transition size-4 shrink-0 rounded-[var(--ui-radius-sm)] border border-ui-input accent-ui-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-destructive',
         ],
 
         'switch' => [
             'base' => 'peer sr-only',
-            'track' => 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-ui-muted transition-colors peer-checked:bg-ui-primary peer-focus-visible:ring-2 peer-focus-visible:ring-ui-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-            'thumb' => 'pointer-events-none block size-4 translate-x-0.5 rounded-full bg-ui-background shadow-xs transition-transform peer-checked:translate-x-[1.125rem]',
+            'track' => 'ui-transition relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-ui-muted peer-checked:bg-ui-primary peer-focus-visible:ring-2 peer-focus-visible:ring-ui-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+            'thumb' => 'ui-transition pointer-events-none block size-4 translate-x-0.5 rounded-full bg-ui-background shadow-xs peer-checked:translate-x-[1.125rem]',
         ],
 
         'radio' => [
             'group' => 'grid gap-2',
-            'item' => 'size-4 shrink-0 border border-ui-input accent-ui-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50',
+            'item' => 'ui-transition size-4 shrink-0 border border-ui-input accent-ui-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50',
         ],
 
         'badge' => [
-            'base' => 'inline-flex items-center gap-1 whitespace-nowrap font-medium',
+            'base' => 'ui-transition inline-flex items-center gap-1 whitespace-nowrap font-medium',
             'defaults' => ['variant' => 'solid', 'size' => 'default', 'color' => 'neutral'],
             'variants' => [
                 // The emphasis is expressed by the color map below; these keys exist so
@@ -481,7 +481,7 @@ return [
             'base' => 'animate-pulse rounded-[var(--ui-radius-md)] bg-ui-muted',
             'defaults' => ['animate' => 'shimmer'],
             'variants' => [
-                'shimmer' => 'animate-[ui-shimmer_2s_linear_infinite] motion-reduce:animate-none bg-linear-to-r from-ui-muted via-ui-accent to-ui-muted bg-[length:200%_100%]',
+                'shimmer' => 'ui-skeleton-shimmer motion-reduce:animate-none bg-linear-to-r from-ui-muted via-ui-accent to-ui-muted bg-[length:200%_100%]',
                 'pulse' => 'animate-pulse bg-ui-muted',
             ],
             'sizes' => [

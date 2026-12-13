@@ -40,6 +40,15 @@
     }
 
     $attributes = $attributes->except('class')->class($wrapper);
+
+    // The stylesheet owns the timing. A panel grows from the edge next to its
+    // trigger, so the slide comes from the opposite side of the placement.
+    $direction = match ($position) {
+        'top' => 'bottom',
+        'left' => 'right',
+        'right' => 'left',
+        default => 'top',
+    };
 @endphp
 
 <div
@@ -55,6 +64,6 @@
     <span @if (! $disabled) aria-describedby="{{ $id }}" @endif class="inline-flex">{{ $slot }}</span>
 
     @if (! $disabled)
-        <span id="{{ $id }}" role="tooltip" class="{{ $panel }}" style="{{ $style }}" x-show="open">{{ $content }}</span>
+        <span id="{{ $id }}" role="tooltip" class="{{ $panel }}" style="{{ $style }}" x-show="open" x-transition:enter="ui-slide-in-{{ $direction }} motion-reduce:transition-none motion-reduce:animate-none" x-transition:leave="ui-slide-out-{{ $direction }} motion-reduce:transition-none motion-reduce:animate-none">{{ $content }}</span>
     @endif
 </div>

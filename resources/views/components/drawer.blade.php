@@ -26,6 +26,7 @@
         x-ref="dialog"
         wire:ignore
         aria-modal="true"
+        data-position="bottom"
         @if (isset($header)) aria-labelledby="{{ $titleId }}" @else aria-label="{{ $name }}" @endif
         x-on:cancel="onCancel($event)"
         x-on:close="onClose()"

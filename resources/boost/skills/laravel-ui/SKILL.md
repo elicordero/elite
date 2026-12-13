@@ -35,9 +35,10 @@ Diagnostics: `php artisan ui:about` (that is `ui:`, not `eli:` — the command n
 7. **Tabs**: panels go in the `panels` slot, never inside the list.
 8. **Accordion**: `exclusive` needs a different `group` per accordion on the same page.
 9. **Tooltip is a description**, not a container: no buttons or links inside, and it is never focusable. For interactive content use `popover`.
-10. **Charts are server-rendered SVG** with a hidden data table. There is no tooltip, zoom, animation or pie chart — do not promise them. Bars scale from zero; lines use the full value range.
+10. **Charts are server-rendered SVG** with a hidden data table. There is no tooltip, zoom or pie chart — do not promise them. Marks play a CSS-only entrance. One domain drives lines, bars and ticks: `baseline="zero"` (default) is 0..max for non-negative series and min..max when a value is negative; `baseline="min"` gives a zoomed trend line.
 11. Buttons follow Flux's vocabulary: `variant="primary|filled|outline|ghost|subtle|danger|link"` (default `outline`), `size="xs|sm|base|lg"`. `default`, `secondary` and `destructive` still work as aliases.
 12. Forms: a control nested in `eli:field` inherits `name`, so the error component binds without repetition; `field.error` renders nothing when there is no error.
+13. **Motion is tokenised**: reuse `ui-transition` and the `ui-` animation utilities; never add a literal duration. Looping animations use the ambient token, and every animation is already disabled under reduced motion.
 
 ## Reference files
 

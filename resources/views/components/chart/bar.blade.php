@@ -16,7 +16,7 @@
     $palette = array_values((array) config('ui.variants.chart.palette', []));
     $color = $palette === [] ? null : $palette[$index % count($palette)];
 
-    $barClass = (string) config('ui.variants.chart.bar', '');
+    $barClass = trim((string) config('ui.variants.chart.bar', '').' ui-chart-bar');
 @endphp
 
 @foreach ($geometry->bars() as $bar)

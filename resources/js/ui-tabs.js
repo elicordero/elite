@@ -82,7 +82,25 @@
         })
 
         Array.prototype.slice.call(this.$root.querySelectorAll('[data-ui-tab-panel]')).forEach(function (panel) {
-          panel.hidden = panel.getAttribute('data-ui-tab-panel') !== selected
+          var isSelected = panel.getAttribute('data-ui-tab-panel') === selected
+
+          if (!isSelected) {
+            panel.hidden = true
+            panel.classList.remove('opacity-100', 'translate-y-0')
+            panel.classList.add('opacity-0', 'translate-y-0.5')
+
+            return
+          }
+
+          panel.hidden = false
+
+          // A hidden panel renders at opacity 0; flush that frame so the fade
+          // and the 2px rise have a start value to transition from.
+          if (!panel.classList.contains('opacity-100')) {
+            panel.offsetWidth
+            panel.classList.remove('opacity-0', 'translate-y-0.5')
+            panel.classList.add('opacity-100', 'translate-y-0')
+          }
         })
       },
 

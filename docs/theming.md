@@ -106,6 +106,29 @@ Redefine the token after the package import and every component follows, includi
 
 For a dark-only override, put the same declarations under `.dark`.
 
+## Motion
+
+Motion is part of the token layer, so it is retuned the same way as colour:
+
+```css
+:root {
+    --ui-duration-fast: 150ms;   /* micro-interactions: hover, focus, press */
+    --ui-duration-base: 200ms;   /* surfaces: panels, tabs, disclosure */
+    --ui-duration-slow: 300ms;   /* overlays: dialog, sheet, drawer */
+    --ui-duration-ambient: 1500ms; /* looping: shimmer, spinner */
+
+    --ui-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ui-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+    --ui-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+```
+
+Every interactive element shares `.ui-transition`; overlays animate through discrete CSS transitions (`@starting-style`, `allow-discrete`), and a sheet or drawer slides from the edge it belongs to. Anchored panels enter from their placement side.
+
+**Reduced motion is guaranteed twice**: the duration tokens collapse to `0ms`, and each animation utility also carries its own neutralization. Nothing in the package depends on motion to be visible, usable or announced.
+
+Nothing animates longer than 300 ms except the looping ambient animations. If you add your own component, reuse these tokens — a literal `250ms` in a stylesheet breaks the one-place-retune promise, and the test suite fails on it.
+
 ## What the package deliberately does not do
 
 - It ships no global reset and no Preflight. The host imports `tailwindcss` once and owns base styles.

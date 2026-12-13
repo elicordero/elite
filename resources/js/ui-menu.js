@@ -11,6 +11,17 @@
     return
   }
 
+  // A panel grows from the edge next to its trigger, so the slide comes from
+  // the opposite side of the placement; the stylesheet owns the timing. Mirrors
+  // the classes the Blade panels render, so a panel built at runtime resolves
+  // the same motion instead of one hard-coded direction.
+  var motion = {
+    top: ['ui-slide-in-bottom', 'ui-slide-out-bottom'],
+    right: ['ui-slide-in-left', 'ui-slide-out-left'],
+    bottom: ['ui-slide-in-top', 'ui-slide-out-top'],
+    left: ['ui-slide-in-right', 'ui-slide-out-right'],
+  }
+
   window.Ui.register('uiMenu', function (config) {
     config = config || {}
 
@@ -18,6 +29,12 @@
       open: false,
       position: config.position || 'bottom',
       panelId: config.panelId || null,
+
+      directionClass: function (phase) {
+        var pair = motion[this.position] || motion.bottom
+
+        return phase === 'leave' ? pair[1] : pair[0]
+      },
 
       init: function () {
         this.onOutside = this.closeOnOutside.bind(this)

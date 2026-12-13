@@ -24,6 +24,7 @@
 @endphp
 
 <details
+    data-ui-disclosure
     @if ($exclusive) name="{{ $group }}" @endif
     @if ($expanded && ! $disabled) open @endif
     {{ $attributes->except('class')->class($classes) }}

@@ -19,16 +19,11 @@
         opacity: 0.5;
     }
 
+    /* The one transition every interactive element shares. */
     .ui-transition {
-        transition-property: color, background-color, border-color, outline-color, box-shadow, transform;
-        transition-duration: var(--ui-duration-base);
+        transition-property: color, background-color, border-color, outline-color, box-shadow, transform, opacity;
+        transition-duration: var(--ui-duration-fast);
         transition-timing-function: var(--ui-ease-standard);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .ui-transition {
-            transition-duration: 0ms;
-        }
     }
 
     /* Invalid controls keep the destructive border and reuse it for the focus ring. */
@@ -40,17 +35,15 @@
         outline-color: var(--ui-destructive);
     }
 
-    /* Card elevation lives here so every surface follows the active tokens. */
+    /* Surface: cards, panels and popovers follow the active tokens. */
     .ui-surface {
+        background-color: var(--ui-card);
+        color: var(--ui-card-foreground);
         border: 1px solid var(--ui-border);
         border-radius: var(--ui-radius-lg);
-        background-color: var(--ui-card);
         box-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 1px 3px oklch(0 0 0 / 0.06);
     }
-}
-/* Overlay primitives. The backdrop and surface are painted by the browser's
-   top layer, so they only describe appearance, never position. */
-@layer components {
+
     .ui-scroll-locked {
         overflow: hidden;
     }
@@ -58,26 +51,270 @@
     .ui-backdrop {
         background-color: oklch(0 0 0 / 50%);
     }
+}
 
-    .ui-surface {
-        background-color: var(--ui-card);
-        color: var(--ui-card-foreground);
-        border: 1px solid var(--ui-border);
-        border-radius: var(--ui-radius-lg);
-        box-shadow: 0 10px 30px -12px oklch(0 0 0 / 25%);
+/* ---------------------------------------------------------------------------
+ * Entrance and exit utilities.
+ *
+ * Anchored panels and any host element can opt in. Exit exists for every
+ * entrance so a surface never disappears abruptly.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    .ui-animate-in {
+        animation: ui-fade-in var(--ui-duration-base) var(--ui-ease-entrance) both;
     }
 
-    .ui-overlay-enter {
-        animation: ui-overlay-in var(--ui-duration-base) var(--ui-ease-standard);
+    .ui-animate-out {
+        animation: ui-fade-out var(--ui-duration-fast) var(--ui-ease-exit) both;
     }
 
-    .ui-overlay-exit {
-        animation: ui-overlay-out var(--ui-duration-base) var(--ui-ease-standard);
+    .ui-zoom-in {
+        animation: ui-scale-in var(--ui-duration-base) var(--ui-ease-entrance) both;
+    }
+
+    .ui-zoom-out {
+        animation: ui-scale-out var(--ui-duration-fast) var(--ui-ease-exit) both;
+    }
+
+    .ui-slide-in-top {
+        animation: ui-slide-in-top var(--ui-duration-base) var(--ui-ease-entrance) both;
+    }
+
+    .ui-slide-in-bottom {
+        animation: ui-slide-in-bottom var(--ui-duration-base) var(--ui-ease-entrance) both;
+    }
+
+    .ui-slide-in-left {
+        animation: ui-slide-in-left var(--ui-duration-base) var(--ui-ease-entrance) both;
+    }
+
+    .ui-slide-in-right {
+        animation: ui-slide-in-right var(--ui-duration-base) var(--ui-ease-entrance) both;
+    }
+
+    .ui-slide-out-top {
+        animation: ui-slide-out-top var(--ui-duration-fast) var(--ui-ease-exit) both;
+    }
+
+    .ui-slide-out-bottom {
+        animation: ui-slide-out-bottom var(--ui-duration-fast) var(--ui-ease-exit) both;
+    }
+
+    .ui-slide-out-left {
+        animation: ui-slide-out-left var(--ui-duration-fast) var(--ui-ease-exit) both;
+    }
+
+    .ui-slide-out-right {
+        animation: ui-slide-out-right var(--ui-duration-fast) var(--ui-ease-exit) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .ui-overlay-enter,
-        .ui-overlay-exit {
+        .ui-animate-in,
+        .ui-animate-out,
+        .ui-zoom-in,
+        .ui-zoom-out,
+        .ui-slide-in-top,
+        .ui-slide-in-bottom,
+        .ui-slide-in-left,
+        .ui-slide-in-right,
+        .ui-slide-out-top,
+        .ui-slide-out-bottom,
+        .ui-slide-out-left,
+        .ui-slide-out-right {
+            animation: none;
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Dependency-free motion.
+ *
+ * No separate CSS file is imported from a layout; hosts that use plugins get
+ * their animation turned off so the library keeps one behaviour.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    @media (prefers-reduced-motion: reduce) {
+        .ui-transition {
+            transition-duration: var(--ui-duration-instant);
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Native modal surfaces.
+ *
+ * The browser owns the open state, so it also owns the timing: discrete
+ * transitions animate `overlay` and `display`, and `@starting-style` provides
+ * the pre-open frame. Browsers without them show the dialog instantly.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    dialog.ui-surface {
+        opacity: 0;
+        translate: 0 0.25rem;
+        scale: 0.98;
+        transition:
+            opacity var(--ui-duration-base) var(--ui-ease-exit),
+            translate var(--ui-duration-base) var(--ui-ease-exit),
+            scale var(--ui-duration-base) var(--ui-ease-exit),
+            overlay var(--ui-duration-base) allow-discrete,
+            display var(--ui-duration-base) allow-discrete;
+    }
+
+    dialog.ui-surface[open] {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        transition-timing-function: var(--ui-ease-entrance);
+    }
+
+    @starting-style {
+        dialog.ui-surface[open] {
+            opacity: 0;
+            translate: 0 0.25rem;
+            scale: 0.98;
+        }
+    }
+
+    /* Edge surfaces enter from the edge they belong to. */
+    dialog.ui-surface[data-position='right'] {
+        translate: 100% 0;
+        scale: 1;
+    }
+
+    dialog.ui-surface[data-position='left'] {
+        translate: -100% 0;
+        scale: 1;
+    }
+
+    dialog.ui-surface[data-position='top'] {
+        translate: 0 -100%;
+        scale: 1;
+    }
+
+    dialog.ui-surface[data-position='bottom'] {
+        translate: 0 100%;
+        scale: 1;
+    }
+
+    dialog.ui-surface[data-position='right'][open],
+    dialog.ui-surface[data-position='left'][open],
+    dialog.ui-surface[data-position='top'][open],
+    dialog.ui-surface[data-position='bottom'][open] {
+        translate: 0 0;
+    }
+
+    @starting-style {
+        dialog.ui-surface[data-position='right'][open] {
+            translate: 100% 0;
+        }
+
+        dialog.ui-surface[data-position='left'][open] {
+            translate: -100% 0;
+        }
+
+        dialog.ui-surface[data-position='top'][open] {
+            translate: 0 -100%;
+        }
+
+        dialog.ui-surface[data-position='bottom'][open] {
+            translate: 0 100%;
+        }
+    }
+
+    dialog.ui-surface::backdrop {
+        opacity: 0;
+        transition: opacity var(--ui-duration-base) var(--ui-ease-exit);
+    }
+
+    dialog.ui-surface[open]::backdrop {
+        opacity: 1;
+        transition-timing-function: var(--ui-ease-entrance);
+    }
+
+    @starting-style {
+        dialog.ui-surface[open]::backdrop {
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        dialog.ui-surface,
+        dialog.ui-surface::backdrop {
+            transition: none;
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Disclosure.
+ *
+ * `<details>` content animates only on platforms that can interpolate to
+ * `auto`; everywhere else the item expands instantly, which is the honest
+ * fallback for a component the browser otherwise controls.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    @supports (interpolate-size: allow-keywords) {
+        details[data-ui-disclosure]::details-content {
+            block-size: 0;
+            overflow: clip;
+            transition:
+                block-size var(--ui-duration-base) var(--ui-ease-standard),
+                content-visibility var(--ui-duration-base) allow-discrete;
+        }
+
+        details[data-ui-disclosure][open]::details-content {
+            block-size: auto;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        details[data-ui-disclosure]::details-content {
+            transition: none;
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Chart marks.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    .ui-chart-line {
+        stroke-dasharray: var(--ui-chart-length, 1000);
+        animation: ui-chart-draw var(--ui-duration-slow) var(--ui-ease-entrance) both;
+    }
+
+    .ui-chart-bar {
+        transform-origin: bottom;
+        animation: ui-chart-bar-in var(--ui-duration-base) var(--ui-ease-entrance) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-chart-line,
+        .ui-chart-bar {
+            animation: none;
+            stroke-dasharray: none;
+        }
+    }
+}
+/* ---------------------------------------------------------------------------
+ * Skeleton shimmer.
+ *
+ * Ambient, looping, and paced by the ambient token rather than a transition
+ * step. The static background gradient lives in the component's classes.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    .ui-skeleton-shimmer {
+        animation: ui-shimmer var(--ui-duration-ambient) linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-skeleton-shimmer {
             animation: none;
         }
     }

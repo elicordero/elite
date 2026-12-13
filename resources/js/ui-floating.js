@@ -8,6 +8,23 @@
     return
   }
 
+  // A panel grows from the edge next to its trigger, so the slide comes from
+  // the opposite side of the placement; the stylesheet owns the timing. Mirrors
+  // the classes the Blade panels render, so a panel built at runtime resolves
+  // the same motion instead of one hard-coded direction.
+  var motion = {
+    top: ['ui-slide-in-bottom', 'ui-slide-out-bottom'],
+    right: ['ui-slide-in-left', 'ui-slide-out-left'],
+    bottom: ['ui-slide-in-top', 'ui-slide-out-top'],
+    left: ['ui-slide-in-right', 'ui-slide-out-right'],
+  }
+
+  function directionClass(position, phase) {
+    var pair = motion[position] || motion.bottom
+
+    return phase === 'leave' ? pair[1] : pair[0]
+  }
+
   window.Ui.register('uiTooltip', function (config) {
     var options = config || {}
     var delay = typeof options.delay === 'number' ? options.delay : 300
@@ -16,6 +33,11 @@
       open: false,
       timer: null,
       onEscape: null,
+      position: options.position || 'top',
+
+      directionClass: function (phase) {
+        return directionClass(this.position, phase)
+      },
 
       init: function () {
         var self = this
@@ -66,7 +88,12 @@
     return {
       open: false,
       panelId: options.panelId || null,
+      position: options.position || 'bottom',
       listener: null,
+
+      directionClass: function (phase) {
+        return directionClass(this.position, phase)
+      },
 
       init: function () {
         var self = this
