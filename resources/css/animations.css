@@ -13,6 +13,8 @@
     --ui-duration-slow: 300ms;
     /* Looping ambient animations (shimmer, spinner) are not transitions. */
     --ui-duration-ambient: 1500ms;
+    /* Spinner rings: ambient, but faster than a shimmer sweep. */
+    --ui-duration-spin: 900ms;
 
     --ui-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --ui-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
@@ -167,6 +169,12 @@
     }
 }
 
+@keyframes ui-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
 @keyframes ui-shimmer {
     from {
         background-position: 200% 0;
@@ -238,5 +246,6 @@
         --ui-duration-base: 0ms;
         --ui-duration-slow: 0ms;
         --ui-duration-ambient: 0ms;
+        --ui-duration-spin: 0ms;
     }
 }

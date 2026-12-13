@@ -17,4 +17,6 @@ return [
     'open_menu' => 'Open menu',
     'breadcrumb' => 'Breadcrumb',
     'pagination_label' => 'Pagination',
+    'show_password' => 'Show password',
+    'hide_password' => 'Hide password',
 ];

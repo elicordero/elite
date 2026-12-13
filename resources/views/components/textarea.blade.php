@@ -19,6 +19,20 @@
 @php
     $errors = $errors ?? new \Illuminate\Support\ViewErrorBag;
 
+    $liveTarget = null;
+
+    foreach ($attributes->getAttributes() as $key => $value) {
+        if (! str_starts_with($key, 'wire:model') || ! is_string($value) || $value === '') {
+            continue;
+        }
+
+        if (preg_match('/\.(live|blur|change)(\.|$)/', $key) === 1) {
+            $liveTarget = $value;
+
+            break;
+        }
+    }
+
     $id = $attributes->get('id') ?? $name;
     $isInvalid = $invalid ?? ($name !== null && $errors->has($name));
     $isRequired = (bool) $required;
@@ -66,7 +80,16 @@
 @endphp
 
 @if (! $shorthand)
+    @if ($liveTarget !== null)
+        <span class="relative inline-flex w-full items-center">
+    @endif
+
     <textarea {{ $attributes }}>{{ $slot }}</textarea>
+
+    @if ($liveTarget !== null)
+        <ui:field.loading target="{{ $liveTarget }}" class="absolute right-2 top-2" />
+        </span>
+    @endif
 @else
     <div class="ui-textarea-field flex flex-col gap-1.5">
         @if ($label !== null)
@@ -85,8 +108,12 @@
             <p @if ($id !== null) id="{{ $id }}-description" @endif class="ui-field-description text-sm text-ui-muted-foreground">{{ $description }}</p>
         @endif
 
-        <div class="ui-textarea-control flex items-center">
+        <div @class(['ui-textarea-control flex items-center', 'relative' => $liveTarget !== null])>
             <textarea {{ $attributes }}>{{ $slot }}</textarea>
+
+            @if ($liveTarget !== null)
+                <ui:field.loading target="{{ $liveTarget }}" class="absolute right-2 top-2" />
+            @endif
         </div>
     </div>
 @endif

@@ -134,7 +134,7 @@ return [
             'defaults' => ['size' => 'base'],
             'sizes' => ['sm' => 'h-8 text-sm', 'base' => 'h-9 text-sm'],
             'panel' => 'ui-surface absolute z-50 mt-1 max-h-64 w-full overflow-auto p-1',
-            'option' => 'flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-sm',
+            'option' => 'flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-1.5 text-sm hover:bg-ui-accent hover:text-ui-accent-foreground',
             'option-active' => 'bg-ui-accent text-ui-accent-foreground',
             'empty' => 'px-2 py-1.5 text-sm text-ui-muted-foreground',
         ],
@@ -143,7 +143,7 @@ return [
             'panel' => 'flex flex-col',
             'input' => 'flex h-11 w-full items-center gap-2 border-b border-ui-border bg-transparent px-3 text-sm outline-none placeholder:text-ui-muted-foreground',
             'list' => 'max-h-80 overflow-auto p-1',
-            'item' => 'ui-transition flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-2 text-sm',
+            'item' => 'ui-transition flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-sm)] px-2 py-2 text-sm hover:bg-ui-accent hover:text-ui-accent-foreground',
             'item-active' => 'bg-ui-accent text-ui-accent-foreground',
             'empty' => 'px-2 py-6 text-center text-sm text-ui-muted-foreground',
         ],
@@ -355,7 +355,7 @@ return [
         ],
 
         'select' => [
-            'base' => 'ui-transition flex w-full appearance-none rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background pr-8 pl-3 text-sm text-ui-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
+            'base' => 'ui-transition ui-select flex w-full appearance-none rounded-[var(--ui-radius-md)] border border-ui-input bg-ui-background pr-8 pl-3 text-sm text-ui-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-ui-destructive aria-invalid:ring-ui-destructive',
             'defaults' => ['size' => 'base'],
             'sizes' => [
                 'xs' => 'h-7 text-xs',

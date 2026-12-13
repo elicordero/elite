@@ -19,6 +19,8 @@ $keys = [
     'open_menu',
     'breadcrumb',
     'pagination_label',
+    'show_password',
+    'hide_password',
 ];
 
 afterEach(function (): void {

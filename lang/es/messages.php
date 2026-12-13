@@ -17,4 +17,6 @@ return [
     'open_menu' => 'Abrir menú',
     'breadcrumb' => 'Ruta de navegación',
     'pagination_label' => 'Paginación',
+    'show_password' => 'Mostrar contraseña',
+    'hide_password' => 'Ocultar contraseña',
 ];

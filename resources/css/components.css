@@ -319,3 +319,45 @@
         }
     }
 }
+
+/* ---------------------------------------------------------------------------
+ * Live-binding field indicator.
+ *
+ * A ring shown by a control while its own bound property is in flight. The
+ * motion comes from Tailwind's `animate-spin` theme value so no duration is
+ * written here. It is decoration, so reduced motion stops it outright.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    .ui-field-loading {
+        display: inline-block;
+        flex: none;
+        inline-size: 0.875rem;
+        block-size: 0.875rem;
+        border: 2px solid var(--ui-muted);
+        border-top-color: var(--ui-primary);
+        border-radius: 9999px;
+        animation: ui-spin var(--ui-duration-spin) linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-field-loading {
+            animation: none;
+        }
+    }
+}
+/* ---------------------------------------------------------------------------
+ * Native select options.
+ *
+ * The open list is drawn by the platform: it accepts background and colour on
+ * `<option>` and nothing else. These two declarations are the entire surface,
+ * and they keep the list legible in dark mode. For a list that matches the
+ * design, use the combobox component.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+    .ui-select option {
+        background-color: var(--ui-card);
+        color: var(--ui-foreground);
+    }
+}

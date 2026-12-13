@@ -28,6 +28,20 @@
 
     $errors = $errors ?? new \Illuminate\Support\ViewErrorBag;
 
+    $liveTarget = null;
+
+    foreach ($attributes->getAttributes() as $key => $value) {
+        if (! str_starts_with($key, 'wire:model') || ! is_string($value) || $value === '') {
+            continue;
+        }
+
+        if (preg_match('/\.(live|blur|change)(\.|$)/', $key) === 1) {
+            $liveTarget = $value;
+
+            break;
+        }
+    }
+
     $control = $attributes->get('name') ?? $name;
     $ownDescription = $attributes->get('description');
     $description = $ownDescription ?? $description;
@@ -100,18 +114,26 @@
     <p id="{{ $id }}-description" class="ui-field-description text-sm text-ui-muted-foreground">{{ $ownDescription }}</p>
 @endif
 
+@if ($liveTarget !== null)
+    <span class="relative inline-flex w-full items-center">
+@endif
+
 <select
     {{ $attributes }}
     @if ($isInvalid) aria-invalid="true" @endif
     @if ($isRequired) aria-required="true" @endif
     @if ($describedBy !== []) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
->
-    @if ($placeholder !== null)
+>    @if ($placeholder !== null)
         <option value="" disabled>{{ $placeholder }}</option>
     @endif
 
     {{ $slot }}
 </select>
+
+@if ($liveTarget !== null)
+        <ui:field.loading target="{{ $liveTarget }}" class="absolute right-8 top-1/2 -translate-y-1/2" />
+    </span>
+@endif
 
 @if ($wrapped)
     </div>

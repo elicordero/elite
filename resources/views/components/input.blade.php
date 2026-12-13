@@ -9,6 +9,7 @@
     'disabled' => false,
     'readonly' => false,
     'name' => null,
+    'viewable' => false,
 ])
 
 @aware([
@@ -19,6 +20,20 @@
 
 @php
     $errors = $errors ?? new \Illuminate\Support\ViewErrorBag;
+
+    $liveTarget = null;
+
+    foreach ($attributes->getAttributes() as $key => $value) {
+        if (! str_starts_with($key, 'wire:model') || ! is_string($value) || $value === '') {
+            continue;
+        }
+
+        if (preg_match('/\.(live|blur|change)(\.|$)/', $key) === 1) {
+            $liveTarget = $value;
+
+            break;
+        }
+    }
 
     $id = $attributes->get('id') ?? $name;
     $isInvalid = $invalid ?? ($name !== null && $errors->has($name));
@@ -56,10 +71,33 @@
 
     $shorthand = $label !== null || $description !== null || $badge !== null;
     $trailing = $__laravel_slots['icon:trailing'] ?? null;
+    $viewable = (bool) $viewable && $type === 'password';
+    $wrapped = $liveTarget !== null || $viewable;
 @endphp
 
 @if (! $shorthand)
-    <input {{ $attributes }}>
+    @if ($wrapped)
+        <span class="relative inline-flex w-full items-center" @if ($viewable) x-data="uiPassword()" @endif>
+    @endif
+
+    <input
+        {{ $attributes }}
+        @if ($viewable) x-bind:type="shown ? 'text' : 'password'" @endif
+    >
+
+    @if ($liveTarget !== null)
+        <ui:field.loading target="{{ $liveTarget }}" class="absolute right-9 top-1/2 -translate-y-1/2" />
+    @endif
+
+    @if ($viewable)
+        <span class="absolute right-1 top-1/2 -translate-y-1/2">
+            @include('ui::components.input.password-toggle')
+        </span>
+    @endif
+
+    @if ($wrapped)
+        </span>
+    @endif
 @else
     <div class="ui-input-field flex flex-col gap-1.5">
         @if ($label !== null)
@@ -78,12 +116,22 @@
             <p @if ($id !== null) id="{{ $id }}-description" @endif class="ui-field-description text-sm text-ui-muted-foreground">{{ $description }}</p>
         @endif
 
-        <div class="ui-input-control flex items-center gap-2">
+        <div class="ui-input-control flex items-center gap-2" @if ($viewable) x-data="uiPassword()" @endif>
             @isset($icon)
                 <span class="ui-input-icon shrink-0 text-ui-muted-foreground">{{ $icon }}</span>
             @endisset
 
-            <input {{ $attributes }}>
+            <input
+                {{ $attributes }}
+                @if ($viewable) x-bind:type="shown ? 'text' : 'password'" @endif
+            >
+
+            {{-- Inline on purpose: an absolute indicator would sit under a trailing icon. --}}
+            <ui:field.loading target="{{ $liveTarget }}" />
+
+            @if ($viewable)
+                @include('ui::components.input.password-toggle')
+            @endif
 
             @isset($trailing)
                 <span class="ui-input-icon shrink-0 text-ui-muted-foreground">{{ $trailing }}</span>

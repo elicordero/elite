@@ -114,6 +114,8 @@ Livewire: `wire:model` lands on the `<input>` itself, never on the wrapper; `id`
 
 Gotchas: `icon` and `icon:trailing` render only when the shorthand wrapper is active, i.e. when `label`, `description` or `badge` is present; `required` is not a prop — a bare attribute only renders the HTML attribute, wrap the input in `<eli:field required>` to get `aria-required="true"`; `aria-describedby` always contains `{id}-description` before `{name}-error`.
 
+Slots: `icon`, `icon:trailing`. `viewable` adds an eye toggle for `type="password"`: a non-submitting button that flips the field's type in the browser, exposes `aria-pressed` and a translated label, and leaves the value and the model binding untouched.
+
 ## textarea
 
 Native `<textarea>` with rows, resize direction and the same optional field wrapper.
@@ -171,6 +173,8 @@ Slots: `default` (`<option>` elements).
 Livewire: `wire:model` lands on the `<select>`; with `multiple` the bound property must be an array.
 
 Gotchas: `variant="listbox"` or `"combobox"` throws an `InvalidArgumentException` naming the allowed value and renders no control; `placeholder` is a disabled empty option, not a value; `description` and `invalid` are accepted but read from attributes, so they never appear in the output.
+
+The open list is drawn by the operating system: options accept background and colour only. For a list that matches the design, use `eli:combobox`.
 
 ## checkbox
 

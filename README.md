@@ -214,12 +214,19 @@ Slots: default, `trailing`. Inside a `ui:field` the label is generated for you.
 | `label`, `description`, `badge` | text — renders a composed field | — |
 | `invalid` | boolean — derived from the error bag when omitted | — |
 | `disabled`, `readonly` | boolean | `false` |
+| `viewable` | adds a show/hide toggle (password only) | `false` |
 
 Slots: `icon`, `icon:trailing`. All attributes, including `wire:model*`, land on the `<input>` itself.
 
 ```blade
 <eli:input type="email" size="sm" placeholder="you@example.com" wire:model.blur="email" />
 ```
+
+```blade
+<eli:input type="password" viewable wire:model="password" />
+```
+
+`viewable` renders an eye button that switches the field between masked and visible text in the browser: it does not submit, does not send a request, and leaves the bound value untouched. The button exposes `aria-pressed` and a translated label that flips between "Show password" and "Hide password". It renders only for `type="password"` and only when the prop is present.
 
 Passing `label` or `description` makes the component render its own field; without them it is a bare control you compose inside `ui:field`.
 
@@ -245,6 +252,10 @@ Passing `label` or `description` makes the component render its own field; witho
 | `label`, `description`, `badge`, `invalid`, `disabled`, `name` | as Input | — |
 
 This is a **native** `<select>`: search, chips and a custom listbox are not part of it. Passing `variant="listbox"` or `variant="combobox"` raises an error instead of degrading silently.
+
+The **open list is drawn by the operating system**, so its options cannot take the library's radius, spacing or structure — only background and colour, which the package sets so the list stays legible in dark mode. When the list itself must match the interface, use [`<eli:combobox>`](#combobox): it is the same control backed by a listbox we own, with keyboard navigation and filtering.
+
+A control bound with `wire:model.live` (or `.blur` / `.change`) shows a small indicator inside the field while that property's request is in flight, scoped with `wire:target` so it never appears for another field's round-trip.
 
 ```blade
 <eli:select name="country" wire:model="country" placeholder="Choose a country">

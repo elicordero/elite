@@ -29,6 +29,20 @@
     $panelClasses = (string) config('ui.variants.combobox.panel', '');
     $emptyClasses = (string) config('ui.variants.combobox.empty', '');
 
+    $liveTarget = null;
+
+    foreach ($attributes->getAttributes() as $key => $value) {
+        if (! str_starts_with($key, 'wire:model') || ! is_string($value) || $value === '') {
+            continue;
+        }
+
+        if (preg_match('/\.(live|blur|change)(\.|$)/', $key) === 1) {
+            $liveTarget = $value;
+
+            break;
+        }
+    }
+
     // Binding attributes belong to the hidden value input: the visible input
     // holds the typed query, never the chosen value.
     $binding = $attributes->whereStartsWith('wire:model')->merge($attributes->only('wire:change')->getAttributes());
@@ -62,6 +76,10 @@
         @if ($invalid) aria-invalid="true" @endif
         {{ $attributes->class($inputClasses) }}
     >
+
+    @if ($liveTarget !== null)
+        <ui:field.loading target="{{ $liveTarget }}" class="absolute right-2 top-1/2 -translate-y-1/2" />
+    @endif
 
     {{-- The selected value lands here, so a bound property sees a real input. --}}
     @if ($name !== null || $binding->isNotEmpty())

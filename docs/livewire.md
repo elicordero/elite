@@ -157,3 +157,11 @@ Wrap the control in `eli:field` with the same `name` so the field can associate 
 The package never replaces server validation with client state: a valid-looking field is still validated on submit, and server errors win.
 
 See [Theming](theming.md) for the tokens these components use, [Customizing](customizing.md) for replacing a component, and the [documentation index](README.md) for the other pages.
+
+## Loading state on a live field
+
+A control carrying `wire:model.live`, `wire:model.blur` or `wire:model.change` renders a small, decorative indicator inside the field while its own request is in flight. The package derives the target from the binding, so `wire:model.live="form.email"` scopes to `form.email` rather than to the whole form.
+
+It is `aria-hidden`: a live region firing on every keystroke is noise for screen-reader users, and the value change is the feedback that matters. Nothing is disabled while the request runs.
+
+A deferred `wire:model` shows nothing, because it only submits with the form — a spinner there would be untrue.
