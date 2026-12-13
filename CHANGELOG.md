@@ -1,0 +1,14 @@
+# Release Notes
+
+## [Unreleased](https://github.com/elicordero/elite/compare/v0.1.0...1.x)
+
+
+## [v0.1.0](https://github.com/elicordero/elite/compare/...v0.1.0) - 2026-12-13
+
+First pre-release. The library was built in four phases — pipeline, core components, overlays and advanced components — and then documented for AI agents. No release has been published yet; nothing is available on Packagist.
+
+- **Pipeline** — Composer package with a service provider, the `<eli:...>` tag syntax (`ui:` kept as an alias), variant and size contracts, OKLCH design tokens with five themes, Tailwind 4 `@import`/`@source` integration, Livewire 4 behaviour, configuration, and the `ui:install`, `ui:publish`, `ui:components` and `ui:about` commands.
+- **Core components** — button, icon, label, input, textarea, select, checkbox, switch, radio group/item, field and field error, OTP, card (+ parts), separator, badge, alert, skeleton and spinner.
+- **Overlays** — dialog, sheet, drawer, dropdown, tooltip, popover, tabs and accordion.
+- **Advanced components** — combobox, command, calendar, date picker, table, sidebar, context menu and chart.
+- **Agent documentation** — a Laravel Boost skill with per-component references and an always-on guideline.

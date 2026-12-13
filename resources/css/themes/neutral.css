@@ -1,0 +1,59 @@
+/*
+ * Neutral palette — the default. Cool-neutral grays with a slight tint so the
+ * five shipped palettes stay visibly distinct. Import after `ui.css` to
+ * activate.
+ */
+
+:root {
+    --ui-background: oklch(1 0 0);
+    --ui-foreground: oklch(0.145 0.003 264);
+    --ui-card: oklch(1 0 0);
+    --ui-card-foreground: oklch(0.145 0.003 264);
+    --ui-popover: oklch(1 0 0);
+    --ui-popover-foreground: oklch(0.145 0.003 264);
+    --ui-primary: oklch(0.205 0.003 264);
+    --ui-primary-foreground: oklch(0.985 0.001 264);
+    --ui-secondary: oklch(0.97 0.002 264);
+    --ui-secondary-foreground: oklch(0.205 0.003 264);
+    --ui-muted: oklch(0.97 0.002 264);
+    --ui-muted-foreground: oklch(0.556 0.006 264);
+    --ui-accent: oklch(0.97 0.002 264);
+    --ui-accent-foreground: oklch(0.205 0.003 264);
+    --ui-destructive: oklch(0.577 0.245 27.325);
+    --ui-success: oklch(0.52 0.14 150);
+    --ui-success-foreground: oklch(0.985 0 0);
+    --ui-warning: oklch(0.85 0.16 90);
+    --ui-warning-foreground: oklch(0.205 0 0);
+    --ui-info: oklch(0.5 0.15 245);
+    --ui-info-foreground: oklch(0.985 0 0);
+    --ui-border: oklch(0.922 0.003 264);
+    --ui-input: oklch(0.922 0.003 264);
+    --ui-ring: oklch(0.708 0.005 264);
+}
+
+.dark {
+    --ui-background: oklch(0.145 0.003 264);
+    --ui-foreground: oklch(0.985 0.001 264);
+    --ui-card: oklch(0.205 0.003 264);
+    --ui-card-foreground: oklch(0.985 0.001 264);
+    --ui-popover: oklch(0.205 0.003 264);
+    --ui-popover-foreground: oklch(0.985 0.001 264);
+    --ui-primary: oklch(0.922 0.003 264);
+    --ui-primary-foreground: oklch(0.205 0.003 264);
+    --ui-secondary: oklch(0.269 0.004 264);
+    --ui-secondary-foreground: oklch(0.985 0.001 264);
+    --ui-muted: oklch(0.269 0.004 264);
+    --ui-muted-foreground: oklch(0.708 0.005 264);
+    --ui-accent: oklch(0.269 0.004 264);
+    --ui-accent-foreground: oklch(0.985 0.001 264);
+    --ui-destructive: oklch(0.704 0.191 22.216);
+    --ui-success: oklch(0.72 0.16 150);
+    --ui-success-foreground: oklch(0.145 0 0);
+    --ui-warning: oklch(0.85 0.16 90);
+    --ui-warning-foreground: oklch(0.145 0 0);
+    --ui-info: oklch(0.66 0.15 245);
+    --ui-info-foreground: oklch(0.145 0 0);
+    --ui-border: oklch(0.269 0.004 264);
+    --ui-input: oklch(0.269 0.004 264);
+    --ui-ring: oklch(0.556 0.006 264);
+}

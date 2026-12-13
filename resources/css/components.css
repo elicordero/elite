@@ -1,0 +1,84 @@
+/*
+ * Shared primitives that every component can opt into with a `ui-` class.
+ * Declarations consume `var(--ui-*)` directly instead of `@apply`, so they
+ * render correctly even when the host's Tailwind scanner does not see the
+ * package views. Living in the components layer lets host utilities override
+ * these rules without `!important`.
+ */
+
+@layer components {
+    .ui-focus-ring:focus-visible {
+        outline: 2px solid var(--ui-ring);
+        outline-offset: 2px;
+    }
+
+    .ui-disabled,
+    .ui-disabled:disabled,
+    [data-ui-disabled] {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+
+    .ui-transition {
+        transition-property: color, background-color, border-color, outline-color, box-shadow, transform;
+        transition-duration: var(--ui-duration-base);
+        transition-timing-function: var(--ui-ease-standard);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-transition {
+            transition-duration: 0ms;
+        }
+    }
+
+    /* Invalid controls keep the destructive border and reuse it for the focus ring. */
+    .ui-field-invalid {
+        border-color: var(--ui-destructive);
+    }
+
+    .ui-field-invalid:focus-visible {
+        outline-color: var(--ui-destructive);
+    }
+
+    /* Card elevation lives here so every surface follows the active tokens. */
+    .ui-surface {
+        border: 1px solid var(--ui-border);
+        border-radius: var(--ui-radius-lg);
+        background-color: var(--ui-card);
+        box-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 1px 3px oklch(0 0 0 / 0.06);
+    }
+}
+/* Overlay primitives. The backdrop and surface are painted by the browser's
+   top layer, so they only describe appearance, never position. */
+@layer components {
+    .ui-scroll-locked {
+        overflow: hidden;
+    }
+
+    .ui-backdrop {
+        background-color: oklch(0 0 0 / 50%);
+    }
+
+    .ui-surface {
+        background-color: var(--ui-card);
+        color: var(--ui-card-foreground);
+        border: 1px solid var(--ui-border);
+        border-radius: var(--ui-radius-lg);
+        box-shadow: 0 10px 30px -12px oklch(0 0 0 / 25%);
+    }
+
+    .ui-overlay-enter {
+        animation: ui-overlay-in var(--ui-duration-base) var(--ui-ease-standard);
+    }
+
+    .ui-overlay-exit {
+        animation: ui-overlay-out var(--ui-duration-base) var(--ui-ease-standard);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-overlay-enter,
+        .ui-overlay-exit {
+            animation: none;
+        }
+    }
+}

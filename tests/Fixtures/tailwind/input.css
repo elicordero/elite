@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../../../resources/css/ui.css";
+@source "../../../resources/views";
+@source "./probe.html";

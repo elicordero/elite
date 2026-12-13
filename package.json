@@ -1,0 +1,12 @@
+{
+    "name": "elicordero-laravel-ui",
+    "private": true,
+    "description": "Tailwind build tooling for the laravel-ui CSS smoke check.",
+    "scripts": {
+        "css:check": "node tests/Fixtures/tailwind/check.mjs"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+    }
+}

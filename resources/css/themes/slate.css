@@ -1,0 +1,58 @@
+/*
+ * Slate palette — the coolest gray, with a blue-violet cast. Import after
+ * `ui.css` to activate.
+ */
+
+:root {
+    --ui-background: oklch(1 0 0);
+    --ui-foreground: oklch(0.129 0.042 264.695);
+    --ui-card: oklch(1 0 0);
+    --ui-card-foreground: oklch(0.129 0.042 264.695);
+    --ui-popover: oklch(1 0 0);
+    --ui-popover-foreground: oklch(0.129 0.042 264.695);
+    --ui-primary: oklch(0.208 0.042 265.755);
+    --ui-primary-foreground: oklch(0.984 0.003 247.858);
+    --ui-secondary: oklch(0.968 0.007 247.896);
+    --ui-secondary-foreground: oklch(0.208 0.042 265.755);
+    --ui-muted: oklch(0.968 0.007 247.896);
+    --ui-muted-foreground: oklch(0.554 0.046 257.417);
+    --ui-accent: oklch(0.968 0.007 247.896);
+    --ui-accent-foreground: oklch(0.208 0.042 265.755);
+    --ui-destructive: oklch(0.577 0.245 27.325);
+    --ui-success: oklch(0.52 0.14 150);
+    --ui-success-foreground: oklch(0.985 0 0);
+    --ui-warning: oklch(0.85 0.16 90);
+    --ui-warning-foreground: oklch(0.205 0 0);
+    --ui-info: oklch(0.5 0.15 245);
+    --ui-info-foreground: oklch(0.985 0 0);
+    --ui-border: oklch(0.929 0.013 255.508);
+    --ui-input: oklch(0.929 0.013 255.508);
+    --ui-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+    --ui-background: oklch(0.129 0.042 264.695);
+    --ui-foreground: oklch(0.984 0.003 247.858);
+    --ui-card: oklch(0.208 0.042 265.755);
+    --ui-card-foreground: oklch(0.984 0.003 247.858);
+    --ui-popover: oklch(0.208 0.042 265.755);
+    --ui-popover-foreground: oklch(0.984 0.003 247.858);
+    --ui-primary: oklch(0.929 0.013 255.508);
+    --ui-primary-foreground: oklch(0.208 0.042 265.755);
+    --ui-secondary: oklch(0.279 0.041 260.031);
+    --ui-secondary-foreground: oklch(0.984 0.003 247.858);
+    --ui-muted: oklch(0.279 0.041 260.031);
+    --ui-muted-foreground: oklch(0.704 0.04 256.788);
+    --ui-accent: oklch(0.279 0.041 260.031);
+    --ui-accent-foreground: oklch(0.984 0.003 247.858);
+    --ui-destructive: oklch(0.704 0.191 22.216);
+    --ui-success: oklch(0.72 0.16 150);
+    --ui-success-foreground: oklch(0.145 0 0);
+    --ui-warning: oklch(0.85 0.16 90);
+    --ui-warning-foreground: oklch(0.145 0 0);
+    --ui-info: oklch(0.66 0.15 245);
+    --ui-info-foreground: oklch(0.145 0 0);
+    --ui-border: oklch(0.279 0.041 260.031);
+    --ui-input: oklch(0.279 0.041 260.031);
+    --ui-ring: oklch(0.551 0.027 264.364);
+}

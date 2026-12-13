@@ -1,0 +1,76 @@
+/*
+ * Motion tokens and keyframes for overlays added in later phases. Keyframe
+ * names carry the `ui-` prefix so they cannot collide with a host's own
+ * keyframes. Durations are neutralized under `prefers-reduced-motion`.
+ */
+
+:root {
+    --ui-duration-instant: 0ms;
+    --ui-duration-fast: 150ms;
+    --ui-duration-base: 200ms;
+    --ui-duration-slow: 300ms;
+    --ui-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ui-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes ui-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ui-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --ui-duration-instant: 0ms;
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+    }
+}
+
+@keyframes ui-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+@keyframes ui-overlay-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.25rem) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ui-overlay-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}

@@ -1,0 +1,9 @@
+/*
+ * Single package entrypoint. The host imports `tailwindcss` once, then this
+ * file, then declares `@source` for the package views. This file intentionally
+ * imports no Tailwind core and no Preflight: the host owns both.
+ */
+
+@import "./tokens.css";
+@import "./components.css";
+@import "./animations.css";
